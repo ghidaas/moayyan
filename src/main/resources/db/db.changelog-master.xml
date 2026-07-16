@@ -1,0 +1,11 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+    http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <include file="/db/changesets/202601001330_create_users_table.xml"/>
+    <include file="/db/changesets/202607131200_create_clinics_table.xml"/>
+    <include file="/db/changesets/202601001310_create_tickets_table.xml"/>
+    <include file="/db/changesets/202601001300_create_media_table.xml"/>
+</databaseChangeLog>

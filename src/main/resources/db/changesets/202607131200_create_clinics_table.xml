@@ -1,0 +1,64 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <changeSet id="create_clinics_table" author="ghaida">
+
+        <createTable tableName="clinics">
+
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_clinics"
+                             nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="address" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="phone" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="latitude" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="longitude" type="DOUBLE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="VARCHAR(50)"/>
+
+            <column name="admin_user_id" type="BIGINT"/>
+
+            <column name="created_at"
+                    type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="clinics"
+                baseColumnNames="admin_user_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_clinics_admin_user"/>
+
+        <addForeignKeyConstraint
+                baseTableName="clinics"
+                baseColumnNames="assigned_clinic_id"
+                referencedTableName="clinics"
+                referencedColumnNames="id"
+                constraintName="fk_clinics_assigned_clinic"/>
+
+    </changeSet>
+
+</databaseChangeLog>
