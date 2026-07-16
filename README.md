@@ -1,8 +1,6 @@
 # 🐾 Moayyan
 
-Moayyan is a backend REST API built with **Kotlin** and **Spring Boot** that helps users report injured animals and allows veterinary clinics to manage and respond to those reports.
-
-The system supports authentication, role-based authorization, ticket assignment, media management, and clinic operations through secure REST APIs.
+Moayyan is a backend REST API built with **Kotlin** and **Spring Boot** to help users report injured animals and connect them with veterinary clinics. The system provides secure authentication, ticket management, clinic management, and media handling through RESTful APIs.
 
 ---
 
@@ -11,125 +9,91 @@ The system supports authentication, role-based authorization, ticket assignment,
 - 🔐 JWT Authentication & Authorization
 - 👤 User Registration & Login
 - 🏥 Clinic Management
-- 🎫 Create and Manage Animal Rescue Tickets
+- 🎫 Create and Manage Tickets
 - 📷 Multiple Images per Ticket
 - 📌 Assign Tickets to Clinics
 - 🔄 Update Ticket Status
-- 🔍 Retrieve Open and Assigned Tickets
-- 📄 Interactive Swagger API Documentation
+- 📄 Swagger API Documentation
 
 ---
 
 ## 🏗️ Project Structure
 
-```
-src/main/kotlin
-│
-├── components
-│   ├── auth
-│   ├── users
-│   ├── clinics
-│   ├── tickets
-│   └── media
-│
-├── shared
-│   ├── config
-│   ├── filter
-│   ├── service
-│   └── exceptions
-│
-└── resources
-    └── db
-        └── changesets
-```
-
-Each feature follows a layered architecture:
-
-- Controller
-- Service
-- Repository
-- Entity
-- Request / Response DTOs
-
----
-
-## 🛠 Tech Stack
-
-| Technology | Purpose |
-|------------|---------|
-| Kotlin | Programming Language |
-| Spring Boot | REST API Framework |
-| Spring Security | Authentication & Authorization |
-| JWT | Secure Authentication |
-| Spring Data JPA | Database Access |
-| Hibernate | ORM |
-| PostgreSQL | Database |
-| Liquibase | Database Versioning |
-| Swagger / OpenAPI | API Documentation |
-| Gradle | Build Tool |
-| Java 17 | Runtime |
-
----
-
-## 🔒 Authentication
-
-The application uses **JWT Bearer Tokens**.
-
-Protected endpoints require:
+The project follows a **Layered Architecture**:
 
 ```
-Authorization: Bearer <your_token>
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+Database
 ```
 
-User roles:
-
-- USER
-- CLINIC_ADMIN
-- SUPER_ADMIN
-
-Each role has different permissions enforced by Spring Security.
-
----
-
-## 🗄 Database
-
-The project uses **PostgreSQL** with **Liquibase** for schema management.
-
-Main tables:
-
-- users
-- clinics
-- tickets
-- media
-
-Relationships:
-
-- One User → Many Tickets
-- One Clinic Admin → One Clinic
-- One Ticket → Many Media Files
-
----
-
-## 📷 Ticket Media
-
-Each ticket can contain multiple images.
-
-Media information is stored separately from tickets, allowing unlimited images per ticket.
-
-Example:
+Main modules:
 
 ```
-Ticket
- ├── image_1
- ├── image_2
- └── image_3
+components
+├── auth
+├── users
+├── clinics
+├── tickets
+└── media
+
+shared
+├── config
+├── filter
+├── service
+└── exceptions
 ```
 
 ---
 
-## 📖 API Documentation
+## 🛠️ Technologies & Tools
 
-After starting the application:
+### Backend
+- Kotlin
+- Spring Boot
+- Spring Security
+- Spring Data JPA (Hibernate)
+
+### Database
+- PostgreSQL
+- Liquibase
+
+### Authentication
+- JWT (JSON Web Token)
+
+### Development Tools
+- Docker
+- Gradle
+- Swagger (OpenAPI)
+- Postman
+- IntelliJ IDEA
+
+### Code Formatting
+- Spotless
+
+---
+
+## 🚀 Running the Project
+
+1. Start the PostgreSQL database using Docker.
+2. Configure the database connection in `application.properties`.
+3. Run the project:
+
+```bash
+./gradlew bootRun
+```
+
+The application will be available at:
+
+```
+http://localhost:9090
+```
+
+Swagger UI:
 
 ```
 http://localhost:9090/swagger-ui.html
@@ -137,44 +101,15 @@ http://localhost:9090/swagger-ui.html
 
 ---
 
-## ▶️ Run the Project
+## 🗄️ Database
 
-Clone the repository
+The project uses **PostgreSQL** with **Liquibase** for database versioning.
 
-```bash
-git clone <repository-url>
-```
+Main tables:
 
-Start PostgreSQL.
+- Users
+- Clinics
+- Tickets
+- Media
 
-Configure `application.properties`.
-
-Run:
-
-```bash
-./gradlew bootRun
-```
-
-The server starts on:
-
-```
-http://localhost:9090
-```
-
----
-
-## 📌 Architecture
-
-The project follows a layered architecture:
-
-```
-Controller
-      ↓
-Service
-      ↓
-Repository
-      ↓
-Database
-```
-
-This keeps business logic separated from API and persistence layers, making the project easier to maintain and extend.
+A ticket can contain multiple images, which are stored separately in the **Media** table.
